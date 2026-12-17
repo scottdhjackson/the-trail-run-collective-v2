@@ -128,7 +128,7 @@ export default defineType({
       title: 'Eight Mile Booking URL',
       type: 'url',
       description:
-        'Use the iframe "src" from the Eight Mile embed code, e.g. https://timing.eightmile.run/enter/the-shortest-night?embed=1',
+        'The Eight Mile entry link for this event, e.g. https://timing.eightmile.run/enter/the-shortest-night. Book buttons open it in Eight Mile\'s slide-out entry panel.',
       hidden: ({ document }) => (document?.bookingProvider ?? 'eightmile') !== 'eightmile',
       validation: (Rule) =>
         Rule.custom((value) =>
