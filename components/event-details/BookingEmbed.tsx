@@ -94,6 +94,8 @@ export function BookingProvider({
                 id="eightmile-entry"
                 src={embedUrl}
                 title={`Enter ${eventTitle}`}
+                // Lets the booking form offer Apple Pay / Google Pay (Payment Request API)
+                allow="payment"
                 className="block w-full border-0"
                 style={{ height: height ? `${height}px` : '820px', minHeight: 820 }}
               />
