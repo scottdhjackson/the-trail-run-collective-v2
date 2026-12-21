@@ -3,7 +3,6 @@ import { Reveal } from './Reveal'
 
 type Distance = {
   label: string
-  stripePriceId: string
   isOpen: boolean
   sortOrder: number
 }

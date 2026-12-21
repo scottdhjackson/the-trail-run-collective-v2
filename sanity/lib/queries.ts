@@ -58,7 +58,6 @@ export const EVENTS_QUERY = groq`*[_type == "event" && isPublished == true] | or
   "heroImageUrl": heroImage.asset->url,
   distances[] {
     label,
-    stripePriceId,
     isOpen,
     sortOrder,
     price
@@ -132,7 +131,6 @@ export const EVENT_BY_SLUG_QUERY = groq`*[_type == "event" && slug.current == $s
   distances[] {
     _key,
     label,
-    stripePriceId,
     isOpen,
     sortOrder,
     distanceValue,

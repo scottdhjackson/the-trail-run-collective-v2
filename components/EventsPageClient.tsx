@@ -6,7 +6,6 @@ import { SlidersHorizontal } from 'lucide-react'
 
 type Distance = {
   label: string
-  stripePriceId: string
   isOpen: boolean
   sortOrder: number
   price?: number

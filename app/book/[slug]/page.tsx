@@ -24,7 +24,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
   }
 
   if (!event.bookingLink) {
-    redirect(`/register/${slug}`)
+    redirect(`/events/${slug}`)
   }
 
   return <BookingRedirect bookingLink={event.bookingLink} eventTitle={event.title} />

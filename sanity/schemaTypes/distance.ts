@@ -16,8 +16,8 @@ export default defineType({
       name: 'stripePriceId',
       title: 'Stripe Price ID',
       type: 'string',
-      description: 'The Stripe Price ID for this distance (e.g., price_xxx)',
-      validation: (Rule) => Rule.required(),
+      description: 'No longer used: bookings go through Eight Mile or Sientries',
+      hidden: true,
     }),
     defineField({
       name: 'isOpen',

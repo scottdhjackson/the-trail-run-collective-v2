@@ -7,7 +7,6 @@ import Link from 'next/link'
 
 type Distance = {
   label: string
-  stripePriceId: string
   isOpen: boolean
   sortOrder: number
   price?: number
