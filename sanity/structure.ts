@@ -6,6 +6,10 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title('Content')
     .items([
+      S.listItem()
+        .title('Navigation')
+        .id('navigation')
+        .child(S.document().schemaType('navigation').documentId('navigation').title('Navigation')),
       S.documentTypeListItem('page').title('Pages'),
       S.divider(),
       S.listItem()
@@ -19,6 +23,7 @@ export const structure: StructureResolver = (S) =>
         ),
       S.divider(),
       ...S.documentTypeListItems().filter(
-        (item) => item.getId() !== 'page' && !USER_INFO_TYPES.includes(item.getId() ?? '')
+        (item) =>
+          !['page', 'navigation'].includes(item.getId() ?? '') && !USER_INFO_TYPES.includes(item.getId() ?? '')
       ),
     ])

@@ -9,9 +9,13 @@ import enquiry from './enquiry'
 import faq from './faq'
 import kitList from './kitList'
 import volunteer from './volunteer'
+import navigation, { navGroup, navLink } from './navigation'
 
 export const schemaTypes = [
   siteSettings,
+  navigation,
+  navGroup,
+  navLink,
   page,
   event,
   distance,

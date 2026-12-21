@@ -176,3 +176,19 @@ export const KIT_LIST_BY_SLUG_QUERY = groq`*[_type == "kitList" && slug.current 
   },
   footerText
 }`
+
+export const NAVIGATION_QUERY = groq`*[_type == "navigation" && _id == "navigation"][0]{
+  items[]{
+    _key,
+    label,
+    link,
+    outlined,
+    dropdown[]{
+      _key,
+      _type,
+      label,
+      link,
+      links[]{ _key, label, link }
+    }
+  }
+}`
