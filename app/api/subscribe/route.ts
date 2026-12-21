@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { writeClient, client } from '@/sanity/lib/client'
+import { writeClient, privateDocId } from '@/sanity/lib/client'
 
 const subscribeSchema = z.object({
   email: z.string().email('Please enter a valid email'),
@@ -11,8 +11,8 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { email } = subscribeSchema.parse(body)
 
-    // Check if email already exists
-    const existingSubscriber = await client.fetch(
+    // Check if email already exists (needs the token: subscriber records are private)
+    const existingSubscriber = await writeClient.fetch(
       `*[_type == "subscriber" && email == $email][0]`,
       { email }
     )
@@ -26,6 +26,7 @@ export async function POST(request: NextRequest) {
 
     // Create subscriber
     await writeClient.create({
+      _id: privateDocId('subscriber'),
       _type: 'subscriber',
       email,
       subscribedAt: new Date().toISOString(),

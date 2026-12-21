@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { writeClient, client } from '@/sanity/lib/client'
+import { writeClient } from '@/sanity/lib/client'
 
 const schema = z.object({
   email: z.string().email('Please enter a valid email'),
@@ -11,7 +11,8 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { email } = schema.parse(body)
 
-    const subscriber = await client.fetch(
+    // Needs the token: subscriber records are private
+    const subscriber = await writeClient.fetch(
       `*[_type == "subscriber" && email == $email][0]{ _id }`,
       { email }
     )
